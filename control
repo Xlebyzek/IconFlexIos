@@ -1,0 +1,9 @@
+Package: com.gleb.iconflex
+Name: IconFlex
+Version: 0.0.1
+Architecture: iphoneos-arm64
+Description: Rhythmic flexing animation for SpringBoard icons on iOS 16 rootless (Dopamine).
+Maintainer: Gleb
+Author: Gleb
+Section: Tweaks
+Depends: mobilesubstrate, firmware (>= 15.0)
