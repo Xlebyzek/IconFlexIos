@@ -15,14 +15,12 @@ jobs:
         env:
           HOMEBREW_NO_AUTO_UPDATE: "1"
         run: |
+          brew install ldid
           git clone --recursive https://github.com/theos/theos.git ~/theos
-          mkdir -p ~/theos/toolchain/darwin/iphone/bin ~/theos/sdks
-          curl -fL https://github.com/ProcursusTeam/ldid/releases/latest/download/ldid_macos_arm64 -o ~/theos/toolchain/darwin/iphone/bin/ldid || brew install ldid
-          chmod +x ~/theos/toolchain/darwin/iphone/bin/ldid || true
-          curl -fL https://github.com/theos/sdks/archive/refs/heads/master.zip -o sdks.zip
-          unzip -q sdks.zip
-          mv sdks-master/iPhoneOS16.*.sdk ~/theos/sdks/
-          rm -rf sdks.zip sdks-master
+          mkdir -p ~/theos/sdks
+          git clone --depth=1 https://github.com/theos/sdks.git ~/sdks_repo
+          cp -R ~/sdks_repo/iPhoneOS16.*.sdk ~/theos/sdks/
+          ls -la ~/theos/sdks
 
       - name: Build .deb package
         env:
